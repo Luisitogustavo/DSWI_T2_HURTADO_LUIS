@@ -1,0 +1,18 @@
+@base = http://localhost:5184
+GET {{base}}/api/cursos
+
+###
+GET {{base}}/api/cursos/1
+
+###
+# @name crear
+POST {{base}}/api/cursos
+Content-Type: application/json
+
+{"name":"Bases de datos","credit":4,"description":"Modelado relacional"}
+
+###
+PUT {{base}}/api/cursos/{{crear.response.body.$.id}}
+Content-Type: application/json
+
+{"name":"Bases de datos II","credit":5,"description":"Consultas y transacciones"}

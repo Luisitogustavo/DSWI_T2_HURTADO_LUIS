@@ -1,0 +1,17 @@
+@model DSWI_T2_HURTADO_LUIS.ViewModels.MatriculaForm
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrícula de estudiantes</title><link rel="stylesheet" href="/academica.css"></head>
+<body><main><header><strong>Gestión académica</strong><a href="/api/cursos">Consultar API de cursos</a></header>
+<h1>Matrícula de estudiantes</h1>
+@if (TempData["Resultado"] is string mensaje) { <p class="ok" role="status">@mensaje</p> }
+<form method="post" asp-controller="Matricula" asp-action="Index">
+<div class="error" asp-validation-summary="All"></div>
+<label asp-for="Nombre">Nombre completo</label><input asp-for="Nombre" maxlength="100" required>
+<label asp-for="Nacimiento">Fecha de nacimiento</label><input asp-for="Nacimiento" type="date" required>
+<label asp-for="Correo">Correo electrónico</label><input asp-for="Correo" type="email" maxlength="100" required>
+<fieldset><legend>Cursos disponibles</legend>
+@foreach (var curso in Model.Cursos) {
+<label class="curso"><input type="checkbox" name="CursoIds" value="@curso.Id" checked="@Model.CursoIds.Contains(curso.Id)"><span>@curso.Name</span><small>@curso.Credit créditos</small></label>
+}
+</fieldset><button>Registrar matrícula</button></form></main></body></html>

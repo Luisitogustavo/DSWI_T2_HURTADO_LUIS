@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.db*
+*.mdf
+*.ldf
+Entregas/
